@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Saynity — Your workplace communication copilot</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "secondary-fixed": "#acf847",
+                  "surface-container-low": "#181d18",
+                  "tertiary-fixed-dim": "#ffb3af",
+                  "surface-container": "#1c211c",
+                  "surface-bright": "#353b35",
+                  "inverse-surface": "#dfe4dc",
+                  "tertiary": "#ffb3af",
+                  "inverse-on-surface": "#2c322d",
+                  "outline-variant": "#3c4a42",
+                  "on-error": "#690005",
+                  "on-background": "#dfe4dc",
+                  "tertiary-container": "#fc7c78",
+                  "surface": "#101510",
+                  "secondary-container": "#7ac100",
+                  "text-muted": "#94a3b8",
+                  "surface-deep": "#060a07",
+                  "outline": "#86948a",
+                  "on-tertiary-fixed-variant": "#842225",
+                  "on-secondary-fixed-variant": "#304f00",
+                  "on-secondary-fixed": "#102000",
+                  "on-tertiary-fixed": "#410005",
+                  "surface-container-highest": "#313631",
+                  "on-error-container": "#ffdad6",
+                  "surface-dim": "#101510",
+                  "primary-container": "#10b981",
+                  "on-secondary-container": "#2c4900",
+                  "accent-purple": "#6366f1",
+                  "primary": "#4edea3",
+                  "secondary": "#94de2d",
+                  "error-container": "#93000a",
+                  "primary-fixed-dim": "#4edea3",
+                  "surface-tint": "#4edea3",
+                  "on-primary": "#003824",
+                  "on-primary-fixed": "#002113",
+                  "secondary-fixed-dim": "#91db2a",
+                  "on-primary-container": "#00422b",
+                  "background": "#101510",
+                  "surface-container-lowest": "#0a0f0b",
+                  "on-surface-variant": "#bbcabf",
+                  "border-glow": "rgba(16, 185, 129, 0.2)",
+                  "on-tertiary-container": "#711419",
+                  "on-secondary": "#1f3700",
+                  "primary-fixed": "#6ffbbe",
+                  "inverse-primary": "#006c49",
+                  "on-surface": "#dfe4dc",
+                  "on-tertiary": "#650911",
+                  "on-primary-fixed-variant": "#005236",
+                  "surface-glass": "rgba(255, 255, 255, 0.03)",
+                  "surface-variant": "#313631",
+                  "error": "#ffb4ab",
+                  "tertiary-fixed": "#ffdad7",
+                  "surface-container-high": "#262b27"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "unit": "4px",
+                  "grid-gutter": "16px",
+                  "container-padding": "24px",
+                  "desktop-max": "1200px",
+                  "stack-gap": "12px"
+          },
+          "fontFamily": {
+                  "display-lg": ["Geist"],
+                  "code": ["Geist"],
+                  "body-md": ["Inter"],
+                  "label-bold": ["Geist"],
+                  "headline-sm": ["Geist"],
+                  "body-sm": ["Inter"],
+                  "headline-md": ["Geist"]
+          },
+          "fontSize": {
+                  "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                  "code": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+                  "body-md": ["14px", {"lineHeight": "22px", "fontWeight": "400"}],
+                  "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                  "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                  "body-sm": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+                  "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      background-color: #0a0f0b;
+      color: #dfe4dc;
+      font-family: 'Inter', sans-serif;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .hover-glow:hover {
+      box-shadow: 0 0 20px rgba(78, 222, 163, 0.15);
+      border-color: rgba(78, 222, 163, 0.4);
+    }
+    .ai-gradient {
+      background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .primary-glow {
+      box-shadow: 0 0 30px rgba(16, 185, 129, 0.1);
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest selection:bg-primary/30">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 right-0 z-50 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/10">
+<div class="flex justify-between items-center h-16 px-container-padding max-w-desktop-max mx-auto">
+<div class="flex items-center gap-8">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+          Saynity
+        </span>
+<div class="hidden md:flex gap-6">
+<a class="font-body-md text-body-md text-primary font-bold border-b-2 border-primary pb-1" href="#">Product</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors duration-200" href="#">Solutions</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors duration-200" href="#">Pricing</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors duration-200" href="#">Resources</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden md:block font-body-md text-body-md text-on-surface-variant hover:text-on-surface px-4 py-2 transition-all">Sign In</button>
+<button class="bg-primary text-on-primary font-label-bold text-label-bold px-6 py-2.5 rounded-lg scale-95 transition-transform active:scale-90 shadow-lg shadow-primary/10">Get Started</button>
+</div>
+</div>
+</nav>
+<main class="pt-32 pb-24">
+<!-- Hero Section -->
+<section class="max-w-desktop-max mx-auto px-container-padding mb-32 text-center">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container border border-outline-variant/20 mb-8">
+<span class="material-symbols-outlined text-[16px] text-accent-purple" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-bold text-label-bold text-on-surface-variant tracking-wider uppercase">Next-Gen Workplace AI</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-6 max-w-3xl mx-auto leading-tight">
+        For when you don't know<br/>
+<span class="text-primary">what to say at work.</span>
+</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mb-10 max-w-xl mx-auto">
+        The communication copilot that drafts perfect responses for every workplace scenario. Navigate difficult conversations with confidence and speed.
+      </p>
+<div class="flex flex-col sm:flex-row justify-center gap-4">
+<button class="bg-primary text-on-primary font-headline-sm text-headline-sm px-10 py-4 rounded-xl hover:scale-[1.02] active:scale-95 transition-all primary-glow">
+          Try Now — It's Free
+        </button>
+<button class="glass-card text-on-surface font-headline-sm text-headline-sm px-10 py-4 rounded-xl hover:bg-surface-variant/20 transition-all">
+          Watch Demo
+        </button>
+</div>
+<!-- Visual Anchor: Mockup -->
+<div class="mt-20 relative">
+<div class="absolute -top-20 left-1/2 -translate-x-1/2 w-full max-w-4xl h-[400px] bg-primary/5 blur-[120px] rounded-full -z-10"></div>
+<div class="glass-card rounded-2xl overflow-hidden shadow-2xl border border-outline-variant/30">
+<img alt="A high-fidelity, professional UI screenshot of a workplace communication app called Saynity. The interface is in a dark emerald green theme. It shows a 'Salary not credited' situation being handled, with clear 'Polite', 'Balanced', and 'Firm' tone options displayed as cards. The UI is clean, minimalist, and uses modern SaaS aesthetics like Linear or Stripe." class="w-full h-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcD9jxsoApt0m3KNIxGrrbH6RxBa7PH_BDXL7wkh5Y3W7ViDgtfFLH8G3R3f1b9-I24iM-o68Xe--zVe4jLEbASbwADzKMMzs6g0Lk1bET8klIYA2585Cxdb9oRrsiv0BwLDc42V5Uf1egoptCi0i4-_zsMsI-_nGNtucDUZGBM28OdZTTS0VKHPb_WVFydTkhBUf1IY4bP3SvNSsv570XmnU3K_zzhISqywoF6HOZh1Ljc3RG4-gxFrHA7FgazXJ2xkSS2_5YaI4"/>
+</div>
+</div>
+</section>
+<!-- Situation Grid -->
+<section class="max-w-desktop-max mx-auto px-container-padding mb-32">
+<div class="flex justify-between items-end mb-12">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">What's the situation?</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Click to see how Saynity handles everyday workplace friction.</p>
+</div>
+<button class="text-primary font-label-bold text-label-bold flex items-center gap-1 hover:underline">
+          View all scenarios <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<!-- Situation Cards -->
+<div class="glass-card p-6 rounded-xl hover-glow transition-all cursor-pointer group">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center mb-4 text-xl">💰</div>
+<h3 class="font-headline-sm text-headline-sm mb-1 group-hover:text-primary">Salary delay</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Politely ask about your missing credit.</p>
+</div>
+<div class="glass-card p-6 rounded-xl hover-glow transition-all cursor-pointer group border-primary/20">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center mb-4 text-xl">⏰</div>
+<h3 class="font-headline-sm text-headline-sm mb-1 group-hover:text-primary">Deadline extension</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Need more time without sounding lazy.</p>
+</div>
+<div class="glass-card p-6 rounded-xl hover-glow transition-all cursor-pointer group">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center mb-4 text-xl">🏝️</div>
+<h3 class="font-headline-sm text-headline-sm mb-1 group-hover:text-primary">Need leave</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Request time off during a busy week.</p>
+</div>
+<div class="glass-card p-6 rounded-xl hover-glow transition-all cursor-pointer group">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center mb-4 text-xl">🤝</div>
+<h3 class="font-headline-sm text-headline-sm mb-1 group-hover:text-primary">HR unresponsive</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Follow up on your pending requests.</p>
+</div>
+<div class="glass-card p-6 rounded-xl hover-glow transition-all cursor-pointer group">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center mb-4 text-xl">🤷‍♂️</div>
+<h3 class="font-headline-sm text-headline-sm mb-1 group-hover:text-primary">Clarification</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">When the brief makes zero sense.</p>
+</div>
+<div class="glass-card p-6 rounded-xl hover-glow transition-all cursor-pointer group">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center mb-4 text-xl">🙅‍♀️</div>
+<h3 class="font-headline-sm text-headline-sm mb-1 group-hover:text-primary">Saying no</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Reject extra work with grace.</p>
+</div>
+<div class="glass-card p-6 rounded-xl hover-glow transition-all cursor-pointer group">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center mb-4 text-xl">📢</div>
+<h3 class="font-headline-sm text-headline-sm mb-1 group-hover:text-primary">Escalation</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Moving it up the chain correctly.</p>
+</div>
+<div class="glass-card p-6 rounded-xl hover-glow transition-all cursor-pointer group bg-primary/5">
+<div class="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center mb-4 text-xl">✨</div>
+<h3 class="font-headline-sm text-headline-sm mb-1 text-primary">Custom case</h3>
+<p class="font-body-sm text-body-sm text-primary/70">Describe your specific struggle.</p>
+</div>
+</div>
+</section>
+<!-- Bento Deep Dive (USPs) -->
+<section class="max-w-desktop-max mx-auto px-container-padding mb-32">
+<div class="text-center mb-16">
+<h2 class="font-display-lg text-display-lg text-on-surface mb-4">Built for high-stakes chat</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Every feature designed to eliminate communication anxiety.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 grid-rows-auto md:grid-rows-2 gap-grid-gutter">
+<!-- USP 1: Situation-Based AI -->
+<div class="md:col-span-2 glass-card rounded-2xl p-8 relative overflow-hidden group">
+<div class="relative z-10">
+<span class="font-label-bold text-label-bold text-accent-purple mb-4 block uppercase">USP #1</span>
+<h3 class="font-headline-md text-2xl text-on-surface mb-4">Situation-Based AI</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm">
+              Stop prompting from scratch. Pick a scenario like 'Salary not credited' and get instant, context-aware drafts instead of generic 'Write me a message' outputs.
+            </p>
+</div>
+<div class="absolute right-0 bottom-0 w-1/2 h-full opacity-30 group-hover:opacity-50 transition-opacity">
+<img alt="Data visualization" class="w-full h-full object-cover rounded-tl-3xl border-l border-t border-outline-variant/30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqKt8lOAcYioEceMJS8nShUB9H3KD8D5rcNMyOOuFtU4TY2tpwqCAeHiZRnxvgXiErw2ao8MKQWMl0qhWAshlU8FYwomGwHjA_bHOF98nIpIt8xHvYAjJhy4iENJQx5aFGVVaUSGb4xK36NLf_oLWnKA4_wVyeBIUJ_Ab7vwIS90oNX2S_7aCaJ83KHjQf6BSmztjpAG6EmC-7ybBOXZIc_J3_zIclo_GbbtdhZh2VSfCCXs3E6Y1dXfaKHcTKf0-YGJb03P7tfnQ"/>
+</div>
+</div>
+<!-- USP 5: Tone Control -->
+<div class="glass-card rounded-2xl p-8 flex flex-col justify-between bg-surface-container">
+<div>
+<span class="font-label-bold text-label-bold text-secondary mb-4 block uppercase">USP #5</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Tone Control</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Match the recipient's vibe instantly. Switch between Polite, Balanced, or Firm with a single tap.
+            </p>
+</div>
+<div class="flex gap-2 mt-6">
+<div class="px-4 py-2 rounded-lg bg-surface-variant text-on-surface text-xs font-bold border border-outline-variant/30">Polite 🌿</div>
+<div class="px-4 py-2 rounded-lg bg-primary/20 text-primary text-xs font-bold border border-primary/40">Balanced ⚖️</div>
+<div class="px-4 py-2 rounded-lg bg-surface-variant text-on-surface text-xs font-bold border border-outline-variant/30">Firm ⚡</div>
+</div>
+</div>
+<!-- USP 2: AI Guidance -->
+<div class="glass-card rounded-2xl p-8 bg-surface-deep border-accent-purple/20">
+<span class="font-label-bold text-label-bold text-accent-purple mb-4 block uppercase">USP #2</span>
+<div class="flex items-start gap-4 mb-4">
+<div class="w-10 h-10 rounded-full bg-accent-purple/20 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-accent-purple">lightbulb</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">AI Guidance</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Get tactical advice on *when* and *how* to reply. Saynity might suggest 'Reply now' or 'Wait another day' based on the context.
+              </p>
+</div>
+</div>
+<div class="p-3 bg-surface-container-high rounded-lg border-l-4 border-accent-purple">
+<p class="text-xs italic text-on-surface-variant">"Pro-tip: Better to wait for tomorrow morning for this request. Managers are 30% more receptive on Tuesdays."</p>
+</div>
+</div>
+<!-- USP 3 & 4: Output + Zero Input -->
+<div class="md:col-span-2 glass-card rounded-2xl p-8 flex flex-col md:flex-row items-center gap-8">
+<div class="flex-1">
+<span class="font-label-bold text-label-bold text-primary mb-4 block uppercase">USP #3 &amp; #4</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Slack + Email &amp; Zero Input</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+              Get two outputs for the same situation: a punchy version for Slack and a detailed one for Email. Plus, with Zero Input Mode, you don't even have to type. Just click the situation and go.
+            </p>
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20">
+<span class="material-symbols-outlined text-sm text-primary">bolt</span>
+<span class="text-[10px] font-bold text-primary uppercase tracking-wider">Zero Input Mode Active</span>
+</div>
+</div>
+<div class="flex gap-4 items-center">
+<div class="flex flex-col items-center gap-2">
+<div class="w-14 h-14 rounded-2xl bg-surface-container flex items-center justify-center border border-outline-variant/20 shadow-xl">
+<span class="text-xl font-bold text-on-surface opacity-60">#</span>
+</div>
+<span class="text-[10px] uppercase tracking-widest text-on-surface-variant">Slack</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-14 h-14 rounded-2xl bg-surface-container flex items-center justify-center border border-outline-variant/20 shadow-xl">
+<span class="material-symbols-outlined text-xl text-on-surface opacity-60">mail</span>
+</div>
+<span class="text-[10px] uppercase tracking-widest text-on-surface-variant">Email</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Comparison Section -->
+<section class="max-w-desktop-max mx-auto px-container-padding mb-32">
+<div class="text-center mb-16">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Why not just use ChatGPT?</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Workplace friction requires a specialized tool, not a generic chatbot.</p>
+</div>
+<div class="glass-card rounded-2xl overflow-hidden max-w-4xl mx-auto border-outline-variant/10">
+<div class="overflow-x-auto">
+<table class="w-full text-left min-w-[600px]">
+<thead class="bg-surface-container">
+<tr>
+<th class="p-6 font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider">Feature</th>
+<th class="p-6 font-label-bold text-label-bold text-primary uppercase tracking-wider bg-primary/5">Saynity</th>
+<th class="p-6 font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider">ChatGPT</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr>
+<td class="p-6 font-body-md text-body-md text-on-surface">Context Focus</td>
+<td class="p-6 font-body-md text-body-md text-primary font-bold bg-primary/5">Workplace-specific</td>
+<td class="p-6 font-body-md text-body-md text-on-surface-variant">General-purpose</td>
+</tr>
+<tr>
+<td class="p-6 font-body-md text-body-md text-on-surface">Setup</td>
+<td class="p-6 font-body-md text-body-md text-primary font-bold bg-primary/5">Prebuilt workplace situations</td>
+<td class="p-6 font-body-md text-body-md text-on-surface-variant">User writes everything</td>
+</tr>
+<tr>
+<td class="p-6 font-body-md text-body-md text-on-surface">Formatting</td>
+<td class="p-6 font-body-md text-body-md text-primary font-bold bg-primary/5">Slack + Email output</td>
+<td class="p-6 font-body-md text-body-md text-on-surface-variant">Generic output</td>
+</tr>
+<tr>
+<td class="p-6 font-body-md text-body-md text-on-surface">Effort</td>
+<td class="p-6 font-body-md text-body-md text-primary font-bold bg-primary/5">One-click generation</td>
+<td class="p-6 font-body-md text-body-md text-on-surface-variant">Prompt crafting required</td>
+</tr>
+<tr>
+<td class="p-6 font-body-md text-body-md text-on-surface">Strategic Support</td>
+<td class="p-6 font-body-md text-body-md text-primary font-bold bg-primary/5">Decision guidance</td>
+<td class="p-6 font-body-md text-body-md text-on-surface-variant">No built-in guidance</td>
+</tr>
+<tr>
+<td class="p-6 font-body-md text-body-md text-on-surface">Input Method</td>
+<td class="p-6 font-body-md text-body-md text-primary font-bold bg-primary/5">Zero-input mode</td>
+<td class="p-6 font-body-md text-body-md text-on-surface-variant">Requires typing</td>
+</tr>
+<tr>
+<td class="p-6 font-body-md text-body-md text-on-surface">Workflow</td>
+<td class="p-6 font-body-md text-body-md text-primary font-bold bg-primary/5">Situation-based workflows</td>
+<td class="p-6 font-body-md text-body-md text-on-surface-variant">Blank page problem</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Waitlist Section -->
+<section class="max-w-desktop-max mx-auto px-container-padding">
+<div class="relative glass-card rounded-3xl p-12 md:p-20 overflow-hidden border-primary/20 text-center">
+<!-- Glow effect -->
+<div class="absolute -top-40 -left-40 w-96 h-96 bg-primary/10 blur-[120px] rounded-full"></div>
+<div class="absolute -bottom-40 -right-40 w-96 h-96 bg-accent-purple/10 blur-[120px] rounded-full"></div>
+<div class="relative z-10">
+<h2 class="font-display-lg text-display-lg text-on-surface mb-6">Join the communication revolution</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-12 max-w-2xl mx-auto">
+            We're currently in closed beta. Join 2,000+ workplace professionals who are getting their time (and peace of mind) back.
+          </p>
+<form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto" onsubmit="event.preventDefault(); alert('Welcome to the waitlist!');">
+<input class="flex-1 bg-surface-deep border border-outline-variant/30 rounded-xl px-6 py-4 text-on-surface focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="work@company.com" required="" type="email"/>
+<button class="bg-primary text-on-primary font-label-bold text-label-bold px-8 py-4 rounded-xl hover:scale-105 active:scale-95 transition-all shadow-lg shadow-primary/20">
+              Get Early Access
+            </button>
+</form>
+<p class="mt-6 text-xs text-on-surface-variant/60 font-body-sm">No spam. Only major product updates.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant/10">
+<div class="flex flex-col md:flex-row justify-between items-center py-12 px-container-padding max-w-desktop-max mx-auto gap-grid-gutter">
+<div class="flex flex-col gap-2 items-center md:items-start">
+<span class="font-label-bold text-label-bold text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+          Saynity
+        </span>
+<p class="font-body-sm text-body-sm text-on-surface-variant/60">© 2024 Saynity — Your workplace communication copilot</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Terms of Service</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Security</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Status</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Contact Support</a>
+</div>
+</div>
+</footer>
+<script>
+    // Simple intersection observer for reveal animations
+    const observerOptions = {
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('opacity-100', 'translate-y-0');
+          entry.target.classList.remove('opacity-0', 'translate-y-8');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('section').forEach(section => {
+      section.classList.add('transition-all', 'duration-700', 'ease-out', 'opacity-0', 'translate-y-8');
+      observer.observe(section);
+    });
+  </script>
+</body></html>
